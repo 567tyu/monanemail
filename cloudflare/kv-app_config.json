@@ -1,0 +1,33 @@
+{
+  "version": 12,
+  "appName": "monanemail",
+  "baseUrl": "https://REPLACE_ME.pages.dev",
+  "slogan": "临时邮箱 · 保护你的隐私",
+  "theme": {
+    "primary": "#6750A4",
+    "onPrimary": "#FFFFFF",
+    "primaryContainer": "#EADDFF",
+    "onPrimaryContainer": "#21005D",
+    "surface": "#FFFBFE",
+    "onSurface": "#1C1B1F",
+    "error": "#B3261E"
+  },
+  "functions": {
+    "showAnnouncement": true,
+    "showPing": true,
+    "showHistory": true,
+    "showAppUpdate": true,
+    "autoRefreshSec": 3
+  },
+  "update": {
+    "apkUrl": "https://REPLACE_ME.pages.dev/app/monanemail.apk",
+    "versionCode": 12,
+    "versionName": "12.0",
+    "force": false,
+    "note": "已迁移至 Cloudflare，更稳更快。"
+  },
+  "tips": [
+    "邮箱数据保存在你的设备上，登录后可云端保留",
+    "线路红绿灯显示实时快慢，点切换邮箱可选择线路"
+  ]
+}

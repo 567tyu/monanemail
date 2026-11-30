@@ -1,0 +1,83 @@
+/* ===== 独立管理后台布局（复用 styles.css 的 M3 tokens） ===== */
+body { background: var(--background); }
+[hidden] { display: none !important; }
+
+.ad-topbar {
+  position: sticky; top: 0; z-index: 50;
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; background: var(--surface-container-lowest);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.ad-brand { display: flex; align-items: center; gap: 10px; color: var(--primary); }
+.ad-brand-name { font-size: 18px; font-weight: 700; color: var(--on-surface); }
+.ad-top-actions { display: flex; align-items: center; gap: 6px; }
+.ad-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 12px; border-radius: 20px; cursor: pointer;
+  color: var(--on-surface-variant); text-decoration: none; font-size: 13px; font-weight: 600;
+  background: transparent; border: none;
+}
+.ad-link:hover { background: var(--surface-container); }
+.ad-link .material-symbols-rounded { font-size: 20px; }
+
+/* 登录 */
+.ad-login-wrap {
+  min-height: calc(100vh - 64px); display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.ad-login-card {
+  width: 100%; max-width: 400px; padding: 32px 28px;
+  background: var(--surface-container-lowest); border: 1px solid var(--outline-variant);
+  border-radius: 28px; box-shadow: var(--shadow-1);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.ad-login-icon {
+  width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+  background: var(--primary-container); color: var(--primary); margin-bottom: 4px;
+}
+.ad-login-card h1 { font-size: 24px; color: var(--on-surface); }
+.ad-login-card p { font-size: 13px; color: var(--on-surface-variant); margin-top: -10px; }
+.ad-login-btn { width: 100%; flex: none; padding: 14px; margin-top: 4px; }
+.ad-login-tip { font-size: 13px; color: var(--error); min-height: 18px; text-align: center; }
+
+/* 面板 */
+.ad-panel { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
+.ad-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--outline-variant); margin-bottom: 20px; }
+.ad-content { padding-top: 4px; }
+
+/* 概览统计卡片增强 */
+.stat-card {
+  background: var(--surface-container-lowest); border: 1px solid var(--outline-variant);
+  border-radius: 18px; padding: 20px; text-align: center;
+}
+.stat-num { font-size: 34px; font-weight: 700; color: var(--primary); }
+
+/* 线路行加删除按钮空间 */
+.admin-line-row .admin-line-actions { display: flex; align-items: center; gap: 8px; }
+
+@media (max-width: 600px) {
+  .ad-brand-name { font-size: 16px; }
+  .ad-link span:last-child { display: none; }
+  .ad-panel { padding: 0 14px 40px; }
+}
+
+/* 公告 / App更新 表单增强 */
+.admin-form-col { grid-template-columns: 1fr !important; }
+.admin-form-grid textarea.field-input { resize: vertical; min-height: 64px; font-family: inherit; line-height: 1.5; }
+.checkbox-field { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--on-surface); cursor: pointer; }
+.checkbox-field input { width: 18px; height: 18px; accent-color: var(--primary); }
+.admin-hint-text { font-size: 12px; line-height: 1.7; color: var(--on-surface-variant); margin: 0 0 14px; }
+.admin-announce-card {
+  background: var(--surface-container-low); border: 1px solid var(--outline-variant);
+  border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+}
+.admin-announce-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.admin-announce-title { font-size: 15px; font-weight: 600; color: var(--on-surface); flex: 1; }
+.admin-announce-kind { font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: 600; }
+.admin-announce-kind.kind-info { background: var(--secondary-container); color: var(--on-secondary-container); }
+.admin-announce-kind.kind-update { background: var(--primary-container); color: var(--on-primary-container); }
+.admin-announce-kind.kind-warn { background: #F9DEDC; color: #410E0B; }
+.admin-announce-body { font-size: 13px; color: var(--on-surface-variant); line-height: 1.6; white-space: pre-wrap; }
+.admin-announce-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.admin-announce-time { font-size: 11px; color: var(--on-surface-variant); }
+.admin-btn-mini.danger { color: var(--error); }

@@ -1,0 +1,33 @@
+{
+  "version": 12,
+  "appName": "monanemail",
+  "baseUrl": "",
+  "slogan": "临时邮箱 · 保护你的隐私",
+  "theme": {
+    "primary": "#6750A4",
+    "onPrimary": "#FFFFFF",
+    "primaryContainer": "#EADDFF",
+    "onPrimaryContainer": "#21005D",
+    "surface": "#FFFBFE",
+    "onSurface": "#1C1B1F",
+    "error": "#B3261E"
+  },
+  "functions": {
+    "showAnnouncement": true,
+    "showPing": true,
+    "showHistory": true,
+    "showAppUpdate": true,
+    "autoRefreshSec": 3
+  },
+  "update": {
+    "apkUrl": "https://a55f64015e2d6ad6a.app.workbuddy.host/app/monanemail.apk?sharecode=XCNX44PLNV",
+    "versionCode": 12,
+    "versionName": "12.0",
+    "force": false,
+    "note": "大牌线路分类升级：按微软/谷歌+直连/国际细分为4大真实大牌分类，全部真实 outlook/gmail 邮箱；线路切换更清晰。"
+  },
+  "tips": [
+    "邮箱数据保存在你的设备上，登录后可云端保留",
+    "线路红绿灯显示实时快慢，点切换邮箱可选择线路"
+  ]
+}

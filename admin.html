@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>monanemail · 管理后台</title>
+  <link rel="icon" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="ad-topbar">
+    <div class="ad-brand">
+      <span class="material-symbols-rounded">admin_panel_settings</span>
+      <span class="ad-brand-name">管理后台</span>
+    </div>
+    <div class="ad-top-actions">
+      <a class="ad-link" href="/" title="返回邮箱前台">
+        <span class="material-symbols-rounded">home</span><span>前台</span>
+      </a>
+      <button class="icon-btn" id="adThemeBtn" title="切换主题">
+        <span class="material-symbols-rounded" id="adThemeIcon">dark_mode</span>
+      </button>
+      <button class="ad-link" id="adLogoutBtn" title="退出后台" style="display:none">
+        <span class="material-symbols-rounded">logout</span><span>退出</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 登录 -->
+  <main class="ad-login-wrap" id="adLoginWrap">
+    <div class="ad-login-card">
+      <div class="ad-login-icon"><span class="material-symbols-rounded">lock</span></div>
+      <h1>管理后台</h1>
+      <p>输入后台密码以继续</p>
+      <label class="field">
+        <span class="field-label">后台密码</span>
+        <input type="password" id="adPassword" class="field-input" placeholder="请输入后台密码" autocomplete="current-password" />
+      </label>
+      <button class="btn btn-filled ad-login-btn" id="adLoginBtn">进入后台</button>
+      <div class="ad-login-tip" id="adLoginTip"></div>
+    </div>
+  </main>
+
+  <!-- 后台面板 -->
+  <main class="ad-panel" id="adPanel" hidden>
+    <div class="ad-tabs">
+      <button class="admin-tab active" data-admintab="overview">概览</button>
+      <button class="admin-tab" data-admintab="lines">线路</button>
+      <button class="admin-tab" data-admintab="users">用户</button>
+      <button class="admin-tab" data-admintab="announce">公告</button>
+      <button class="admin-tab" data-admintab="appupdate">App更新</button>
+    </div>
+
+    <div class="ad-content">
+      <!-- 概览 -->
+      <section class="admin-page" data-page="overview">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-num" id="statUsers">0</div><div class="stat-label">用户数</div></div>
+          <div class="stat-card"><div class="stat-num" id="statMailboxes">0</div><div class="stat-label">邮箱总数</div></div>
+          <div class="stat-card"><div class="stat-num" id="statLines">0</div><div class="stat-label">线路数</div></div>
+        </div>
+      </section>
+
+      <!-- 线路 -->
+      <section class="admin-page" data-page="lines" hidden>
+        <div class="admin-add-card">
+          <div class="admin-add-title">添加线路</div>
+          <div class="admin-form-grid">
+            <label class="field"><span class="field-label">线路 ID</span><input type="text" id="newLineId" class="field-input" placeholder="my-line-1" /></label>
+            <label class="field"><span class="field-label">名称</span><input type="text" id="newLineName" class="field-input" placeholder="我的专线" /></label>
+            <label class="field"><span class="field-label">后缀</span><input type="text" id="newLineSuffix" class="field-input" placeholder="@outlook.com" /></label>
+            <label class="field"><span class="field-label">通道 API</span>
+              <select id="newLineVia" class="field-input"><option value="hiomail">HioMail</option><option value="temphotmail">Temphotmail</option></select>
+            </label>
+            <label class="field"><span class="field-label">Provider</span><input type="text" id="newLineProvider" class="field-input" placeholder="outlook" /></label>
+            <label class="field"><span class="field-label">品牌</span><input type="text" id="newLineBrand" class="field-input" placeholder="Microsoft" /></label>
+          </div>
+          <div class="admin-add-actions"><button class="btn btn-filled" id="addLineBtn">添加线路</button></div>
+        </div>
+        <div class="admin-section-title">线路列表（含 API 来源）</div>
+        <div id="adminLinesList"></div>
+      </section>
+
+      <!-- 用户 -->
+      <section class="admin-page" data-page="users" hidden>
+        <div id="adminUsersList"></div>
+      </section>
+
+      <!-- 公告 -->
+      <section class="admin-page" data-page="announce" hidden>
+        <div class="admin-add-card">
+          <div class="admin-add-title">发布公告</div>
+          <div class="admin-form-grid admin-form-col">
+            <label class="field"><span class="field-label">标题</span><input type="text" id="anTitle" class="field-input" placeholder="例如：系统升级通知" /></label>
+            <label class="field"><span class="field-label">内容</span><textarea id="anContent" class="field-input" rows="3" placeholder="输入公告正文，App 启动时会弹出展示"></textarea></label>
+            <label class="field"><span class="field-label">类型</span>
+              <select id="anKind" class="field-input">
+                <option value="info">普通通知</option>
+                <option value="update">版本更新</option>
+                <option value="warn">重要提醒</option>
+              </select>
+            </label>
+            <label class="checkbox-field"><input type="checkbox" id="anPinned" /> <span>置顶（优先展示）</span></label>
+          </div>
+          <div class="admin-add-actions"><button class="btn btn-filled" id="addAnnounceBtn">发布公告</button></div>
+        </div>
+        <div class="admin-section-title">公告列表</div>
+        <div id="adminAnnounceList"></div>
+      </section>
+
+      <!-- App 更新 -->
+      <section class="admin-page" data-page="appupdate" hidden>
+        <div class="admin-add-card">
+          <div class="admin-add-title">App 版本更新</div>
+          <p class="admin-hint-text">App 启动时会拉取这里的信息，与自身版本对比。若服务器版本更高，会弹窗提示更新（可选择稍后，不强制）。界面风格保持 M3 不变。</p>
+          <div class="admin-form-grid admin-form-col">
+            <label class="field"><span class="field-label">版本号（显示用）</span><input type="text" id="upVersionName" class="field-input" placeholder="2.1" /></label>
+            <label class="field"><span class="field-label">版本码（数值，越大越新）</span><input type="number" id="upVersionCode" class="field-input" placeholder="3" /></label>
+            <label class="field"><span class="field-label">APK 下载链接</span><input type="text" id="upApkUrl" class="field-input" placeholder="https://.../app/monanemail.apk?sharecode=..." /></label>
+            <label class="field"><span class="field-label">更新说明</span><textarea id="upNote" class="field-input" rows="2" placeholder="本次更新了什么"></textarea></label>
+            <label class="checkbox-field"><input type="checkbox" id="upForce" /> <span>强制更新（用户必须更新才能继续）</span></label>
+          </div>
+          <div class="admin-add-actions"><button class="btn btn-filled" id="saveVersionBtn">保存版本信息</button></div>
+        </div>
+        <div class="admin-section-title">App 远程配置（主题 / 功能开关）</div>
+        <div class="admin-add-card">
+          <p class="admin-hint-text">这些配置在服务器，App 启动自动拉取生效——改这里就能远程改变 App 外观和功能，无需重装。主题色用十六进制，如 #6750A4。</p>
+          <div class="admin-form-grid">
+            <label class="field"><span class="field-label">主色 primary</span><input type="text" id="cfgPrimary" class="field-input" placeholder="#6750A4" /></label>
+            <label class="field"><span class="field-label">主容器色</span><input type="text" id="cfgPrimaryContainer" class="field-input" placeholder="#EADDFF" /></label>
+            <label class="field"><span class="field-label">Slogan 标语</span><input type="text" id="cfgSlogan" class="field-input" placeholder="临时邮箱 · 保护你的隐私" /></label>
+            <label class="field"><span class="field-label">自动刷新(秒)</span><input type="number" id="cfgRefresh" class="field-input" placeholder="3" /></label>
+          </div>
+          <div class="admin-add-actions"><button class="btn btn-filled" id="saveConfigBtn">保存远程配置</button></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+  <script src="icons.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
