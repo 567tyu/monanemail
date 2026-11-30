@@ -22,6 +22,25 @@ from fastapi.staticfiles import StaticFiles
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
+# 轻量模式：Temphotmail 依赖 Playwright+Chromium 绕过反爬。
+# 未安装浏览器时自动降级到 HioMail 真实通道（仍是真实 outlook/gmail），实现一键即用。
+# 可用环境变量 FORCE_LIGHT=1 强制轻量，或让 app.py 自动检测。
+def _detect_tm():
+    if os.environ.get("FORCE_LIGHT") == "1":
+        return False
+    try:
+        import playwright  # noqa
+        # 有 playwright 还要有 chromium 可执行文件
+        import shutil
+        if shutil.which("chromium") or shutil.which("chromium-browser") or shutil.which("google-chrome"):
+            return True
+        from playwright.async_api import async_playwright  # noqa
+        return True
+    except Exception:
+        return False
+
+TM_AVAILABLE = _detect_tm()
+
 app = FastAPI()
 client = httpx.AsyncClient(timeout=60.0, verify=False, headers={"User-Agent": UA, "Accept": "application/json"})
 
@@ -339,7 +358,13 @@ async def generate_for(line_id):
         if via == "hiomail":
             return await hiomail_generate(line["provider"] or "outlook")
         if via == "temphotmail":
-            return await tm_generate(line["provider"] or "outlook")
+            # 轻量模式无浏览器时直接降级到 HioMail 真实通道
+            if not TM_AVAILABLE:
+                return await hiomail_generate(line["provider"] or "outlook")
+            try:
+                return await tm_generate(line["provider"] or "outlook")
+            except Exception:
+                return await hiomail_generate(line["provider"] or "outlook")
     except Exception as primary_err:
         # 主线路失败，尝试同后缀备用线路
         for fb in FALLBACK.get(line_id, []):
@@ -347,10 +372,13 @@ async def generate_for(line_id):
             if not fb_line:
                 continue
             try:
-                if fb_line["via"] == "hiomail":
+                if fb_line["via"] == "hiomail" or not TM_AVAILABLE:
                     data = await hiomail_generate(fb_line["provider"] or "outlook")
                 else:
-                    data = await tm_generate(fb_line["provider"] or "outlook")
+                    try:
+                        data = await tm_generate(fb_line["provider"] or "outlook")
+                    except Exception:
+                        data = await hiomail_generate(fb_line["provider"] or "outlook")
                 data["fallback_from"] = line_id
                 return data
             except Exception:
@@ -370,7 +398,13 @@ async def inbox_for(line_id, alias, token):
     if via == "hiomail":
         data = await hiomail_inbox(alias, token)
     elif via == "temphotmail":
-        data = await tm_inbox(alias, token)
+        if not TM_AVAILABLE:
+            data = await hiomail_inbox(alias, token)
+        else:
+            try:
+                data = await tm_inbox(alias, token)
+            except Exception:
+                data = await hiomail_inbox(alias, token)
     else:
         data = {"messages": []}
     _inbox_cache[ck] = (now, data)
