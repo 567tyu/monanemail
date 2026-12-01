@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>monanemail · 临时邮箱</title>
+  <link rel="icon" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- 顶部栏 -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon material-symbols-rounded">mail</span>
+        <span class="brand-name">monanemail</span>
+        <span class="brand-badge" id="activeLineName">临时邮箱</span>
+      </div>
+      <div class="top-actions">
+        <button class="header-btn" id="authBtn" title="登录（可选，登录后保留邮箱）">
+          <span class="material-symbols-rounded">account_circle</span><span id="authLabel">登录</span>
+        </button>
+        <button class="icon-btn" id="noticeBtn" title="公告">
+          <span class="material-symbols-rounded">campaign</span>
+        </button>
+        <button class="icon-btn" id="appBtn" title="下载手机 App">
+          <span class="material-symbols-rounded">android</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" title="切换主题">
+          <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- 功能 1 & 3：获取邮箱 / 切换邮箱 -->
+      <section class="mailbox-card">
+        <div class="mailbox-head">
+          <span class="material-symbols-rounded">alternate_email</span>
+          <span>你的临时邮箱</span>
+          <span class="private-tag"><span class="material-symbols-rounded">lock</span> 仅你可见</span>
+          <button class="logout-inline" id="logoutBtn" style="display:none" title="退出登录">退出</button>
+        </div>
+        <div class="mailbox-body">
+          <div class="address-text" id="currentAddress">正在获取邮箱…</div>
+          <div class="mailbox-actions">
+            <button class="btn btn-copy" id="copyBtn" title="复制邮箱地址">
+              <span class="material-symbols-rounded">content_copy</span>复制
+            </button>
+            <button class="btn btn-switch" id="switchBtn" title="选择线路并切换邮箱">
+              <span class="material-symbols-rounded">autorenew</span>切换邮箱
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 功能 2：获取邮件 -->
+      <section class="mail-section">
+        <div class="mail-toolbar">
+          <div class="mail-toolbar-title">
+            <h1>邮件</h1>
+            <span class="mail-count" id="mailCount">0 封</span>
+          </div>
+          <button class="icon-btn" id="refreshBtn" title="刷新邮件">
+            <span class="material-symbols-rounded">refresh</span>
+          </button>
+        </div>
+
+        <div class="mail-split">
+          <div class="mail-list" id="mailList"></div>
+          <section class="reader-panel" id="readerPanel" aria-label="邮件详情"></section>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 线路选择底部面板 -->
+  <div class="sheet-backdrop" id="lineSheetBackdrop"></div>
+  <div class="line-sheet" id="lineSheet" role="dialog" aria-label="选择线路">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <h2 class="sheet-title">选择线路</h2>
+        <p class="sheet-subtitle">红绿灯显示线路快慢 · 点击生成专属邮箱</p>
+      </div>
+      <button class="icon-btn" id="closeSheetBtn" title="关闭">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+    </div>
+
+    <div class="sheet-tabs">
+      <button class="sheet-tab active" data-tab="lines" id="tabLines">邮箱线路</button>
+      <button class="sheet-tab" data-tab="history" id="tabHistory">我的邮箱 <span class="tab-count" id="historyCount">0</span></button>
+    </div>
+
+    <!-- 线路列表 -->
+    <div class="sheet-body" id="bodyLines">
+      <div class="ping-bar">
+        <span class="ping-bar-label"><span class="material-symbols-rounded">network_check</span> 线路状态</span>
+        <button class="btn-ping" id="pingBtn"><span class="material-symbols-rounded"> radar </span> 检测线路</button>
+      </div>
+      <div class="legend">
+        <span><i class="dot green"></i>流畅</span>
+        <span><i class="dot yellow"></i>较慢</span>
+        <span><i class="dot red"></i>卡顿</span>
+        <span class="legend-hint" id="pingHint">打开面板自动检测</span>
+      </div>
+      <div class="line-groups" id="lineGrid"></div>
+    </div>
+
+    <!-- 历史邮箱 -->
+    <div class="sheet-body history-body" id="bodyHistory" hidden>
+      <div class="history-head">
+        <p>这些是你在此浏览器创建过的邮箱，点击即可切回使用。数据只存在你自己的设备上。</p>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </div>
+
+  <!-- 登录面板（可选） -->
+  <div class="sheet-backdrop" id="authBackdrop"></div>
+  <div class="line-sheet auth-sheet" id="authSheet" role="dialog" aria-label="登录">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <h2 class="sheet-title">登录（可选）</h2>
+        <p class="sheet-subtitle">不登录也能正常使用；登录后邮箱会云端保留，换设备也能找回</p>
+      </div>
+      <button class="icon-btn" id="closeAuthBtn" title="关闭">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+    </div>
+    <div class="sheet-body auth-body">
+      <label class="field">
+        <span class="field-label">用户名</span>
+        <input type="text" id="authUser" class="field-input" placeholder="2 个字符以上" autocomplete="username" />
+      </label>
+      <label class="field">
+        <span class="field-label">密码</span>
+        <input type="password" id="authPass" class="field-input" placeholder="4 位以上" autocomplete="current-password" />
+      </label>
+      <div class="auth-actions">
+        <button class="btn btn-outline" id="doRegisterBtn">注册并登录</button>
+        <button class="btn btn-filled" id="doLoginBtn">登录</button>
+      </div>
+      <p class="auth-hint">账号密码只用于本站保存你的邮箱；退出后本机邮箱仍然保留。</p>
+    </div>
+  </div>
+
+  <!-- 公告面板（M3） -->
+  <div class="sheet-backdrop" id="noticeBackdrop"></div>
+  <div class="line-sheet notice-sheet" id="noticeSheet" role="dialog" aria-label="公告">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <h2 class="sheet-title">公告</h2>
+        <p class="sheet-subtitle">来自 monanemail 的最新消息</p>
+      </div>
+      <button class="icon-btn" id="closeNoticeBtn" title="关闭">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+    </div>
+    <div class="sheet-body" id="noticeBody"><p class="app-hint">加载中…</p></div>
+  </div>
+
+  <!-- 手机 App 下载面板 -->
+  <div class="sheet-backdrop" id="appSheetBackdrop"></div>
+  <div class="line-sheet app-sheet" id="appSheet" role="dialog" aria-label="下载手机 App">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <h2 class="sheet-title">手机 App</h2>
+        <p class="sheet-subtitle">和网页版数据互通 · 账号通用 · M3 风格</p>
+      </div>
+      <button class="icon-btn" id="closeAppSheetBtn" title="关闭">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+    </div>
+    <div class="sheet-body app-body">
+      <div class="app-hero">
+        <div class="app-hero-icon"><span class="material-symbols-rounded">android</span></div>
+        <div class="app-hero-text">
+          <strong>monanemail 安卓版</strong>
+          <span>扫码或点击下方按钮下载安装</span>
+        </div>
+      </div>
+      <div class="app-qr-wrap">
+        <img id="appQr" class="app-qr" alt="下载二维码" src="" />
+      </div>
+      <a class="btn btn-filled app-download-btn" id="appDownloadBtn" href="/app/monanemail.apk" download>
+        <span class="material-symbols-rounded">download</span>下载 APK 安装
+      </a>
+      <div class="app-link-row">
+        <input type="text" id="appLinkInput" class="field-input" readonly value="" />
+        <button class="btn btn-outline" id="appCopyBtn" title="复制下载链接">复制</button>
+      </div>
+      <p class="app-hint">安卓手机安装后打开，登录同一账号即可看到网页版的邮箱和邮件。若无法扫码，可复制链接到手机浏览器打开。</p>
+
+      <div class="desktop-divider"></div>
+      <div class="desktop-head">
+        <span class="material-symbols-rounded">computer</span>
+        <strong>电脑版（Windows / macOS / Linux）</strong>
+      </div>
+      <div class="desktop-grid">
+        <a class="desktop-item" href="/desktop/monanemail-setup.exe" download>
+          <span class="material-symbols-rounded">desktop_windows</span><span>Windows</span><small>安装包 .exe</small>
+        </a>
+        <a class="desktop-item" href="/desktop/monanemail.dmg" download>
+          <span class="material-symbols-rounded">laptop_mac</span><span>macOS</span><small>镜像 .dmg</small>
+        </a>
+        <a class="desktop-item" href="/desktop/monanemail.AppImage" download>
+          <span class="material-symbols-rounded">linux</span><span>Linux</span><small>免安装 .AppImage</small>
+        </a>
+      </div>
+      <p class="app-hint">电脑版内置本地服务，双击即可运行；也可在菜单里连接你的远程服务器。</p>
+    </div>
+  </div>
+
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

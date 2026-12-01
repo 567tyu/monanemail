@@ -579,3 +579,164 @@ select.field-input { appearance: none; cursor: pointer; }
 .notice-time { font-size: 11px; color: var(--on-surface-variant); margin-left: auto; }
 .notice-title { font-size: 15px; font-weight: 700; color: var(--on-surface); margin-bottom: 6px; }
 .notice-content { font-size: 13px; line-height: 1.65; color: var(--on-surface-variant); white-space: pre-wrap; word-break: break-word; }
+
+/* ============================================================
+   v2 设计系统 · 现代 SaaS / 大网站风格（覆盖层）
+   参考 Gmail / Linear / Proton 的克制、留白、层级与柔和阴影
+   仅覆盖视觉，不改变任何结构类名，保证 app.js 功能不受影响
+   ============================================================ */
+:root {
+  --v2-primary: #4f46e5;
+  --v2-primary-dark: #4338ca;
+  --v2-primary-soft: #eef2ff;
+  --v2-ink: #0f172a;
+  --v2-muted: #64748b;
+  --v2-line: #e8ecf3;
+  --v2-card: #ffffff;
+  --v2-radius: 18px;
+  --v2-shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+  --v2-shadow-hover: 0 2px 4px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.10);
+}
+[data-theme="dark"] {
+  --v2-primary: #818cf8;
+  --v2-primary-dark: #a5b4fc;
+  --v2-primary-soft: #1e2237;
+  --v2-ink: #f1f5f9;
+  --v2-muted: #94a3b8;
+  --v2-line: #2e3440;
+  --v2-card: #1c2130;
+  --v2-shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.28);
+  --v2-shadow-hover: 0 2px 4px rgba(0,0,0,.25), 0 16px 40px rgba(0,0,0,.35);
+}
+
+/* 页面背景：极浅的冷灰，比纯白更有质感 */
+body { background: #f6f8fb; }
+[data-theme="dark"] body { background: #121621; }
+
+/* 顶栏：去掉厚重边框，改用轻阴影 + 更高留白 */
+.top-bar {
+  height: 72px; padding: 0 clamp(16px, 4vw, 48px);
+  background: rgba(255,255,255,.85); backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--v2-line);
+  box-shadow: 0 1px 0 rgba(16,24,40,.02);
+}
+[data-theme="dark"] .top-bar { background: rgba(28,33,48,.8); }
+.brand-name { font-size: 21px; font-weight: 750; letter-spacing: -.5px; color: var(--v2-ink); }
+.brand-icon {
+  background: linear-gradient(135deg, var(--v2-primary), #7c6ff0);
+  color: #fff; border-radius: 13px; width: 42px; height: 42px;
+  box-shadow: 0 4px 12px rgba(79,70,229,.32);
+}
+.brand-icon .icon-svg { color: #fff; }
+.brand-badge {
+  background: var(--v2-primary-soft); color: var(--v2-primary);
+  font-weight: 650; border-radius: 999px; padding: 5px 12px;
+}
+
+/* 主体：更宽的阅读区 + 舒适间距 */
+.main {
+  padding: 28px clamp(16px, 4vw, 48px) 48px;
+  gap: 24px; max-width: 1240px;
+}
+
+/* 邮箱卡片：渐变强调卡 + 更大气的排版 */
+.mailbox-card {
+  position: relative; overflow: hidden;
+  background: linear-gradient(120deg, #ffffff 0%, #ffffff 62%, var(--v2-primary-soft) 100%);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  padding: 30px 34px;
+  box-shadow: var(--v2-shadow);
+}
+[data-theme="dark"] .mailbox-card {
+  background: linear-gradient(120deg, var(--v2-card) 0%, var(--v2-card) 62%, var(--v2-primary-soft) 100%);
+}
+.mailbox-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, var(--v2-primary), #8b83f8);
+}
+.mailbox-head { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--v2-muted); margin-bottom: 16px; }
+.mailbox-head .material-symbols-rounded { color: var(--v2-primary); }
+.private-tag { background: var(--v2-primary-soft); color: var(--v2-primary); padding: 4px 10px; border-radius: 999px; }
+.address-text {
+  font-size: clamp(20px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.6px;
+  color: var(--v2-primary-dark); line-height: 1.3;
+}
+[data-theme="dark"] .address-text { color: var(--v2-primary); }
+.btn { border-radius: 12px; height: 46px; font-weight: 650; letter-spacing: .1px; }
+.btn-copy { background: var(--v2-primary); color: #fff; box-shadow: 0 4px 12px rgba(79,70,229,.28); }
+.btn-copy:hover { background: var(--v2-primary-dark); box-shadow: 0 6px 18px rgba(79,70,229,.38); transform: translateY(-1px); }
+.btn-switch { background: #eef1f6; color: var(--v2-ink); }
+[data-theme="dark"] .btn-switch { background: #2a3040; color: var(--v2-ink); }
+.btn-switch:hover { background: #e4e9f2; transform: translateY(-1px); }
+[data-theme="dark"] .btn-switch:hover { background: #333b4e; }
+
+/* 邮件区：卡片化 + 更清晰的阅读面板 */
+.mail-section {
+  background: var(--v2-card); border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius); box-shadow: var(--v2-shadow); overflow: hidden;
+}
+.mail-toolbar { padding: 20px 24px; border-bottom: 1px solid var(--v2-line); }
+.mail-toolbar-title h1 { font-size: 19px; font-weight: 750; color: var(--v2-ink); letter-spacing: -.3px; }
+.mail-count { background: var(--v2-primary-soft); color: var(--v2-primary); font-weight: 650; padding: 3px 10px; border-radius: 999px; font-size: 12px; }
+.mail-split { min-height: 420px; }
+.mail-list { background: #fbfcfe; }
+[data-theme="dark"] .mail-list { background: #171c28; }
+.mail-card {
+  border-radius: 14px; margin: 8px 12px; padding: 16px 18px;
+  border: 1px solid transparent; transition: all .18s var(--easing);
+}
+.mail-card:hover { background: var(--v2-primary-soft); border-color: var(--v2-line); }
+.mail-card.active { background: var(--v2-primary-soft); border-color: var(--v2-primary); box-shadow: 0 2px 10px rgba(79,70,229,.10); }
+.mail-subject { color: var(--v2-ink); font-weight: 650; }
+.mail-from { color: var(--v2-primary); font-weight: 600; }
+.mail-preview { color: var(--v2-muted); }
+.mail-avatar { background: linear-gradient(135deg, var(--v2-primary), #8b83f8); color: #fff; border-radius: 12px; }
+.reader-panel { padding: 28px 32px; }
+.reader-subject { font-size: 24px; font-weight: 750; color: var(--v2-ink); letter-spacing: -.5px; }
+.reader-content { color: var(--v2-ink); line-height: 1.75; }
+.empty-state { color: var(--v2-muted); }
+
+/* 线路面板：分组头更精致、线路项更紧凑（1000 条场景） */
+.line-sheet { border-radius: 24px 24px 0 0; box-shadow: 0 -8px 40px rgba(16,24,40,.16); }
+.sheet-title { font-weight: 750; letter-spacing: -.4px; color: var(--v2-ink); }
+.line-group { border: 1px solid var(--v2-line); border-radius: 16px; }
+.line-group-head { padding: 14px 16px; background: var(--v2-card); }
+.line-group-head:hover { background: var(--v2-primary-soft); }
+.line-group-icon { color: var(--v2-primary); }
+.line-group-name { color: var(--v2-ink); font-weight: 700; }
+.line-item { border: 1px solid var(--v2-line); border-radius: 13px; }
+.line-item:hover { border-color: var(--v2-primary); background: var(--v2-primary-soft); }
+.line-current { background: var(--v2-primary-soft); border-color: var(--v2-primary); }
+.sheet-tab { border-radius: 10px; font-weight: 650; }
+.sheet-tab.active { background: var(--v2-primary); color: #fff; }
+
+/* 弹层内的操作按钮主色统一 */
+.btn-filled { background: var(--v2-primary); color: #fff; }
+.btn-filled:hover { background: var(--v2-primary-dark); }
+.btn-outline { border: 1px solid var(--v2-line); color: var(--v2-ink); }
+.btn-outline:hover { border-color: var(--v2-primary); color: var(--v2-primary); }
+.field-input { border: 1px solid var(--v2-line); border-radius: 12px; }
+.field-input:focus { border-color: var(--v2-primary); box-shadow: 0 0 0 3px var(--v2-primary-soft); }
+
+/* 滚动条美化 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; background-clip: padding-box; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #3a4354; background-clip: padding-box; }
+
+/* 桌面版下载入口 */
+.desktop-divider { height:1px; background:var(--v2-line); margin:22px 0 18px; }
+.desktop-head { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--v2-ink); margin-bottom:14px; }
+.desktop-head .material-symbols-rounded { color:var(--v2-primary); font-size:20px; }
+.desktop-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.desktop-item {
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  padding:16px 8px; border:1px solid var(--v2-line); border-radius:14px;
+  color:var(--v2-ink); text-decoration:none; transition:all .18s var(--easing);
+  background:var(--v2-card);
+}
+.desktop-item:hover { border-color:var(--v2-primary); background:var(--v2-primary-soft); transform:translateY(-2px); }
+.desktop-item .material-symbols-rounded { font-size:26px; color:var(--v2-primary); }
+.desktop-item span { font-size:13px; font-weight:700; }
+.desktop-item small { font-size:11px; color:var(--v2-muted); }

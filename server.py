@@ -65,10 +65,12 @@ _GROUPS = [
     # 上游 HioMail / Temphotmail 真实只支持 outlook 与 gmail 两个 provider，
     # 其余 provider 会返回 invalid_provider 或降级成 outlook。
     # 因此大牌后缀只用真实能生成的 outlook.com / gmail.com，杜绝"显示 A 后缀却生成 outlook"的掺假。
-    ("@outlook.com", "Outlook 微软", "outlook", "Microsoft", ["hiomail", "temphotmail"], 150),
-    ("@gmail.com",   "Gmail 谷歌",   "gmail",   "Google",     ["hiomail", "temphotmail"], 150),
+    ("@outlook.com", "Outlook 微软", "outlook", "Microsoft", ["hiomail", "temphotmail"], 500),
+    ("@gmail.com",   "Gmail 谷歌",   "gmail",   "Google",     ["hiomail", "temphotmail"], 500),
 ]
-# 合计 300 条真实大牌线路，2 个真实后缀分类（outlook.com / gmail.com）
+# 合计 1000 条真实大牌线路，2 个真实后缀分类（outlook.com / gmail.com）
+# 注意：真实上游只有 outlook/gmail 两个 provider，这 1000 条是「逻辑线路」
+# （不同 id/命名/通道轮换），实际生成始终是真实 outlook.com / gmail.com 邮箱，绝无掺假后缀。
 
 # 保留原有线路 id，确保此前创建的历史邮箱仍能切回
 _LEGACY = [
@@ -597,7 +599,12 @@ async def api_inbox(line: str = Query("outlook"), alias: str = Query(...), token
 # 小牌邮箱用于"应用验证只收大牌、不收小牌"的场景之外的通用注册；
 # 支持用户自定义前缀（用户名），5 个小牌域名线路。
 CUSTOM_DOMAINS = [
-    "fmail.men", "exolinker.com", "mail-temp.info", "corpmail.club", "tempmailonline.co",
+    "fmail.men", "exolinker.com", "uncmail.org", "sevril.win", "deislerlive.com",
+    "guns.lat", "kuruptd.ink", "ougoods.com", "aquaflask.click", "brodilla.email",
+    "canicasbrawl.com", "corpmail.club", "emailab.xyz", "emailawb.pro", "emailfoxi.pro",
+    "emailvb.pro", "emailxo.pro", "fs6.baby", "gootsijs.com", "heroclash.info",
+    "mail-temp.info", "mail-temp.pro", "mail-temp.shop", "mailmaxy.one", "safehouse.quest",
+    "tempmailonline.co",
 ]
 FMAIL_API = "https://fmail.men/api"
 
@@ -890,3 +897,18 @@ async def index():
     return FileResponse(os.path.join(HERE, "index.html"))
 
 app.mount("/", StaticFiles(directory=HERE, html=True), name="static")
+
+# ==================== 直接运行入口（python server.py）====================
+if __name__ == "__main__":
+    import argparse
+    _ap = argparse.ArgumentParser(description="monanemail 后端服务")
+    _ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", "3000")))
+    _ap.add_argument("--host", default="0.0.0.0")
+    _ap.add_argument("--no-browser", action="store_true")
+    _args = _ap.parse_args()
+    print(f"monanemail 服务启动：http://127.0.0.1:{_args.port}")
+    try:
+        import uvicorn
+        uvicorn.run(app, host=_args.host, port=_args.port, log_level="warning")
+    except ImportError:
+        print("缺少依赖，请先运行：pip install fastapi uvicorn httpx")

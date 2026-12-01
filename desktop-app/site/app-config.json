@@ -1,0 +1,33 @@
+{
+  "version": 13,
+  "appName": "monanemail",
+  "baseUrl": "",
+  "slogan": "临时邮箱 · 保护你的隐私",
+  "theme": {
+    "primary": "#6750A4",
+    "onPrimary": "#FFFFFF",
+    "primaryContainer": "#EADDFF",
+    "onPrimaryContainer": "#21005D",
+    "surface": "#FFFBFE",
+    "onSurface": "#1C1B1F",
+    "error": "#B3261E"
+  },
+  "functions": {
+    "showAnnouncement": true,
+    "showPing": true,
+    "showHistory": true,
+    "showAppUpdate": true,
+    "autoRefreshSec": 3
+  },
+  "update": {
+    "apkUrl": "https://a55f64015e2d6ad6a.app.workbuddy.host/app/monanemail.apk?sharecode=XCNX44PLNV",
+    "versionCode": 13,
+    "versionName": "13.0",
+    "force": false,
+    "note": "全新升级：大牌1000条线路、小牌26个域名全集结、现代化UI设计；新增Windows/Mac/Linux电脑版。"
+  },
+  "tips": [
+    "邮箱数据保存在你的设备上，登录后可云端保留",
+    "线路红绿灯显示实时快慢，点切换邮箱可选择线路"
+  ]
+}
